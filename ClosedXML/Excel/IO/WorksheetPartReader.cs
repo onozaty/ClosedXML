@@ -625,7 +625,11 @@ internal class WorksheetPartReader
         var phoneticRuns = element.Elements<PhoneticRun>();
         foreach (PhoneticRun pr in phoneticRuns)
         {
-            xlCell.GetRichText().Phonetics.Add(pr.Text.InnerText.FixNewLines(), (Int32)pr.BaseTextStartIndex.Value,
+            var phoneticText = pr.Text?.InnerText.FixNewLines() ?? string.Empty;
+            if (phoneticText.Length == 0)
+                continue;
+
+            xlCell.GetRichText().Phonetics.Add(phoneticText, (Int32)pr.BaseTextStartIndex.Value,
                                           (Int32)pr.EndingBaseIndex.Value);
         }
     }
